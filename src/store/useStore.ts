@@ -66,7 +66,7 @@ type Store = {
 };
 
 /**
- * Safe storage wrapper — never throws if localStorage is unavailable
+ * Safe storage wrapper - never throws if localStorage is unavailable
  * (private browsing, blocked storage, server-rendering, …).
  */
 const safeStorage: PersistStorage<unknown> = (() => {
@@ -294,7 +294,7 @@ export const useStore = create<Store>()(
     {
       name: "psych-trainer-v1",
       storage: safeStorage as PersistStorage<Partial<Store>>,
-      // Only persist a curated slice — never the in-flight session/route.
+      // Only persist a curated slice - never the in-flight session/route.
       partialize: (s) => ({
         theme: s.theme,
         settings: s.settings,
@@ -302,6 +302,19 @@ export const useStore = create<Store>()(
         wrongIds: s.wrongIds,
         bestScores: s.bestScores,
       }),
+      // Defensive merge: keep new fields' defaults if old persisted blobs
+      // are missing them after a schema change.
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<Store>;
+        return {
+          ...current,
+          ...p,
+          settings: { ...current.settings, ...(p.settings ?? {}) },
+          stats: { ...(p.stats ?? {}) },
+          wrongIds: Array.isArray(p.wrongIds) ? p.wrongIds : [],
+          bestScores: Array.isArray(p.bestScores) ? p.bestScores : [],
+        };
+      },
       version: 1,
     },
   ),

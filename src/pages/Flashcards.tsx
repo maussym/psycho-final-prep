@@ -65,7 +65,7 @@ export function Flashcards() {
 
   /**
    * Lightweight self-grading. We modify per-question stats so the weighting
-   * picks up — but we don't mark them as "wrong" in wrongIds since the user
+   * picks up - but we don't mark them as "wrong" in wrongIds since the user
    * didn't actually answer a quiz item.
    */
   const setStats = useStore.setState;

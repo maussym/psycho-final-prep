@@ -28,7 +28,7 @@ import type { AnswerRecord } from "@/lib/types";
 function gradeFor(p: number) {
   if (p >= 90) return { label: "Excellent", tone: "success" as const };
   if (p >= 75) return { label: "Good", tone: "primary" as const };
-  if (p >= 60) return { label: "Pass", tone: "warning" as const };
+  if (p >= 60) return { label: "Pass", tone: "primary" as const };
   return { label: "Needs work", tone: "danger" as const };
 }
 
@@ -122,11 +122,9 @@ export function Results() {
           className={`relative px-6 py-8 sm:px-10 sm:py-12 ${
             grade.tone === "success"
               ? "bg-gradient-to-br from-success/20 via-success/10 to-transparent"
-              : grade.tone === "primary"
-                ? "bg-gradient-to-br from-primary/20 via-primary/10 to-transparent"
-                : grade.tone === "warning"
-                  ? "bg-gradient-to-br from-warning/20 via-warning/10 to-transparent"
-                  : "bg-gradient-to-br from-danger/20 via-danger/10 to-transparent"
+              : grade.tone === "danger"
+                ? "bg-gradient-to-br from-danger/20 via-danger/10 to-transparent"
+                : "bg-gradient-to-br from-primary/20 via-primary/10 to-transparent"
           }`}
         >
           <div className="flex flex-col items-center gap-3 text-center">
@@ -136,9 +134,7 @@ export function Results() {
                   ? "success"
                   : grade.tone === "danger"
                     ? "danger"
-                    : grade.tone === "primary"
-                      ? "default"
-                      : "muted"
+                    : "default"
               }
             >
               {grade.label}

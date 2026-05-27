@@ -1,7 +1,7 @@
 /**
  * Core type definitions.
  *
- * Edit `questions.ts` to add/change content — keep `id` stable so persisted
+ * Edit `questions.ts` to add/change content - keep `id` stable so persisted
  * stats keep tracking the same question across releases.
  */
 
@@ -55,7 +55,7 @@ export type QuizSession = {
 export type PerQuestionStat = {
   timesSeen: number;
   timesCorrect: number;
-  /** Unix ms of last attempt — used for spaced-repetition weighting. */
+  /** Unix ms of last attempt - used for spaced-repetition weighting. */
   lastSeenAt: number | null;
 };
 

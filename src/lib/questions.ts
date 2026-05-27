@@ -4,7 +4,7 @@
  *  - Keep the `id` stable. Persisted per-question stats are keyed by id.
  *  - Distractors should stay in the same topic family, length, and register
  *    as the correct answer so position/length is never a tell.
- *  - Options are shuffled per render — don't assume any order.
+ *  - Options are shuffled per render - don't assume any order.
  */
 
 import type { Question } from "./types";
@@ -1090,7 +1090,7 @@ export const QUESTIONS: Question[] = [
     id: 96,
     block: "Conflict",
     question: "According to the elements listed, conflict by itself is:",
-    answer: "Neutral — its outcome depends on how it is managed.",
+    answer: "Neutral - its outcome depends on how it is managed.",
     distractors: [
       "Always destructive and best avoided in any healthy relationship.",
       "Always constructive and an unmistakable sign of healthy communication.",
@@ -1186,7 +1186,7 @@ export const QUESTIONS: Question[] = [
     question:
       "Which statement is accurate about how many people are needed for the triangle dynamic?",
     answer:
-      "Two or more — one person can switch between roles within an interaction.",
+      "Two or more - one person can switch between roles within an interaction.",
     distractors: [
       "Exactly three different people, with each one locked into a single role.",
       "Only one person, who plays all three roles internally without others present.",
@@ -1353,7 +1353,7 @@ export const QUESTIONS: Question[] = [
     question:
       "The Adult ego state has which subcategories (as presented)?",
     answer:
-      "None — it operates as a unified, objective data processor.",
+      "None - it operates as a unified, objective data processor.",
     distractors: [
       "Nurturing Adult and Critical Adult sub-states.",
       "Free Adult and Adapted Adult sub-states.",
@@ -1390,7 +1390,7 @@ export const QUESTIONS: Question[] = [
     block: "Drama Triangle & Transactional Analysis",
     question: '"Ulterior transactions" are characterized by:',
     answer:
-      "Two messages at once — an explicit social layer and a hidden psychological one.",
+      "Two messages at once - an explicit social layer and a hidden psychological one.",
     distractors: [
       "A perfectly clear single message with matching social and psychological intent.",
       "A nonverbal-only exchange that conveys no explicit verbal content at all.",
@@ -1475,7 +1475,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: 132,
-    // uncertain source — lectures do not state an exact figure, so the answer
+    // uncertain source - lectures do not state an exact figure, so the answer
     // is phrased as a "significant majority" rather than a precise percentage.
     block: "Self-Regulation",
     question:
@@ -1790,7 +1790,7 @@ export const QUESTIONS: Question[] = [
     id: 158,
     block: "Communication",
     question: "What is a key idea emphasized about communication skill?",
-    answer: "It is not innate — it can be learned, practiced, and refined.",
+    answer: "It is not innate - it can be learned, practiced, and refined.",
     distractors: [
       "It is fully fixed at birth and cannot be improved by deliberate practice.",
       "It depends only on a person's verbal IQ and is unaffected by experience.",
@@ -1801,9 +1801,9 @@ export const QUESTIONS: Question[] = [
     id: 159,
     block: "Communication",
     question: "What does the source (sender) do before sending a message?",
-    answer: "Encodes it — turning thoughts and feelings into symbolic language.",
+    answer: "Encodes it - turning thoughts and feelings into symbolic language.",
     distractors: [
-      "Decodes it — interpreting the meaning of the received signals.",
+      "Decodes it - interpreting the meaning of the received signals.",
       "Transmits it through a channel without any prior internal preparation.",
       "Provides feedback to a separate sender before the message even forms.",
     ],

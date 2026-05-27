@@ -9,7 +9,7 @@
 @tailwind utilities;
 
 /* -------------------------------------------------------------------------- */
-/* Design tokens (light + dark) — these power every color in tailwind.config. */
+/* Design tokens (light + dark) - these power every color in tailwind.config. */
 /* -------------------------------------------------------------------------- */
 @layer base {
   :root {
@@ -151,20 +151,46 @@
   }
 }
 
-/* Custom thin scrollbar */
-@layer utilities {
-  .scrollbar-thin {
+/* -------------------------------------------------------------------------- */
+/* Global scrollbar — thin, semi-transparent, fades in on hover. Applies      */
+/* everywhere (body + any overflow container) without needing an opt-in class. */
+/* -------------------------------------------------------------------------- */
+@layer base {
+  /* Firefox */
+  * {
     scrollbar-width: thin;
-    scrollbar-color: hsl(var(--border)) transparent;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.18) transparent;
   }
-  .scrollbar-thin::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+
+  /* WebKit / Chromium */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
   }
-  .scrollbar-thin::-webkit-scrollbar-thumb {
-    background-color: hsl(var(--border));
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.18);
+    /* Inset border trick makes the thumb visually thinner (4px) while keeping
+       the scrollbar gutter wide enough for a comfortable hover target. */
+    border: 3px solid transparent;
+    background-clip: padding-box;
     border-radius: 999px;
+    transition: background-color 220ms ease;
   }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.42);
+  }
+  ::-webkit-scrollbar-thumb:active {
+    background-color: hsl(var(--primary) / 0.55);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@layer utilities {
   .perspective {
     perspective: 1400px;
   }

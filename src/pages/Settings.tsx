@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { ChevronLeft, Moon, Shuffle, Sun, Timer, Trash2 } from "lucide-react";
+import {
+  ChevronLeft,
+  HardDrive,
+  Moon,
+  Shuffle,
+  Sun,
+  Timer,
+  Trash2,
+} from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { Card, CardContent } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
@@ -22,7 +30,11 @@ export function Settings() {
   const setExamMode = useStore((s) => s.setExamMode);
   const setShuffleOptions = useStore((s) => s.setShuffleOptions);
   const resetProgress = useStore((s) => s.resetProgress);
+  const stats = useStore((s) => s.stats);
+  const wrongIds = useStore((s) => s.wrongIds);
   const [resetOpen, setResetOpen] = useState(false);
+
+  const practiced = Object.values(stats).filter((s) => s.timesSeen).length;
 
   return (
     <div className="space-y-6">
@@ -79,6 +91,32 @@ export function Settings() {
               />
             }
           />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="flex items-start gap-3 p-5">
+          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+            <HardDrive className="h-4 w-4" />
+          </div>
+          <div className="space-y-1">
+            <div className="text-sm font-bold">Progress is saved automatically</div>
+            <p className="text-xs text-muted-foreground">
+              Your stats, mistakes, and best scores are stored locally in this
+              browser after every answer.{" "}
+              {practiced > 0 ? (
+                <span className="font-semibold text-foreground">
+                  {practiced} question{practiced === 1 ? "" : "s"} practiced ·{" "}
+                  {wrongIds.length} in your mistakes list.
+                </span>
+              ) : (
+                <span>
+                  Start any test and you'll see your stats grow on the home
+                  dashboard.
+                </span>
+              )}
+            </p>
+          </div>
         </CardContent>
       </Card>
 

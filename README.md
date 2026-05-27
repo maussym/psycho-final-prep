@@ -77,6 +77,33 @@ Open `src/lib/questions.ts`. Each entry looks like:
 - **Distractors** should be plausible terms from the same topic, with similar length and register to the answer.
 - Options are shuffled per render so the correct answer is never positionally predictable.
 
+## Deploy to Vercel
+
+The project ships with a `vercel.json`, an `.nvmrc` pinning Node 20, and SPA
+rewrites — Vercel will Just Work with zero extra config.
+
+**One-time setup:**
+
+1. Push the repo to GitHub (or GitLab / Bitbucket).
+2. Go to [vercel.com/new](https://vercel.com/new), import the repo.
+3. Vercel auto-detects Vite. Leave the defaults:
+   - **Framework Preset:** Vite
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+   - **Install Command:** `npm install`
+4. Click **Deploy**.
+
+**From the CLI instead:**
+
+```bash
+npm i -g vercel
+vercel        # first run links the project
+vercel --prod # deploy to production
+```
+
+There are no environment variables to set — the app is fully client-side and
+persists to `localStorage`.
+
 ## Keyboard shortcuts
 
 | Where        | Key            | Action                       |

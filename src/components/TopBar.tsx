@@ -48,7 +48,7 @@ export function TopBar() {
             <Brain className="h-5 w-5" strokeWidth={2.4} />
           </span>
           <span className="hidden text-base font-extrabold tracking-tight sm:inline">
-            Psych Trainer
+            Final Prep
           </span>
         </button>
 
@@ -58,7 +58,7 @@ export function TopBar() {
               {currentBlock}
             </Badge>
           ) : (
-            <div className="hidden items-center gap-1.5 rounded-full bg-warning/15 px-3 py-1 text-xs font-bold text-warning sm:inline-flex">
+            <div className="hidden items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary sm:inline-flex">
               <Flame className="h-3.5 w-3.5" strokeWidth={2.6} />
               {totalCorrect}
             </div>

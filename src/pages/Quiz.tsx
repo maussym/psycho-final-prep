@@ -150,7 +150,7 @@ export function Quiz() {
         </AnimatePresence>
       </div>
 
-      {/* Bottom action bar — slides in once an answer is registered (or always in exam mode) */}
+      {/* Bottom action bar - slides in once an answer is registered (or always in exam mode) */}
       <AnimatePresence>
         {(submittedAnswer || pending) && (
           <motion.div
@@ -188,7 +188,7 @@ export function Quiz() {
                     )
                   ) : session.examMode ? (
                     <div className="text-xs text-muted-foreground">
-                      Exam mode — answers are shown at the end.
+                      Exam mode - answers are shown at the end.
                     </div>
                   ) : null}
                 </div>

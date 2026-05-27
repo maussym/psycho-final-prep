@@ -74,14 +74,14 @@ export function Home() {
         <div className="space-y-1.5">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Sparkles className="h-4 w-4 text-primary" />
-            <span className="font-medium">Psychology — final exam prep</span>
+            <span className="font-medium">Psychology - final exam prep</span>
           </div>
           <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
             What do you want to practice today?
           </h1>
           <p className="max-w-xl text-sm text-muted-foreground sm:text-base">
             189 exam questions across 10 blocks. Quick sessions, full mock tests,
-            mistake review, or flashcards — all stored locally.
+            mistake review, or flashcards - all stored locally.
           </p>
         </div>
 
@@ -147,23 +147,17 @@ export function Home() {
             icon={<BookOpen className="h-5 w-5" />}
             title="Full test"
             subtitle={`All ${QUESTIONS.length} questions · shuffled`}
-            accent="from-primary/15 to-primary/5"
             onClick={() => startQuiz({ kind: "full" })}
-            primary
-          />
+            primary          />
           <ModeCard
             icon={<Layers className="h-5 w-5" />}
             title="Test by block"
             subtitle="Pick one or more topics"
-            accent="from-indigo-500/15 to-indigo-500/5"
-            onClick={() => navigate({ name: "block-picker" })}
-          />
+            onClick={() => navigate({ name: "block-picker" })}          />
           <ModeCard
             icon={<Timer className="h-5 w-5" />}
             title="Quick test"
-            subtitle="10, 20, or 50 questions"
-            accent="from-sky-500/15 to-sky-500/5"
-          >
+            subtitle="10, 20, or 50 questions"          >
             <div className="mt-3 flex gap-2">
               {QUICK_SIZES.map((n) => (
                 <Button
@@ -181,33 +175,23 @@ export function Home() {
           <ModeCard
             icon={<Target className="h-5 w-5" />}
             title="Review mistakes"
-            subtitle={
-              wrongIds.length === 0
-                ? "Nothing wrong yet — start a test"
-                : `${wrongIds.length} questions to retry`
-            }
-            accent="from-rose-500/15 to-rose-500/5"
+            subtitle={wrongIds.length === 0
+              ? "Nothing wrong yet - start a test"
+              : `${wrongIds.length} questions to retry`}
             disabled={wrongIds.length === 0}
-            onClick={() => startQuiz({ kind: "mistakes" })}
-          />
+            onClick={() => startQuiz({ kind: "mistakes" })}          />
           <ModeCard
             icon={<Sparkles className="h-5 w-5" />}
             title="Flashcards"
             subtitle="Tap to flip · filter by block"
-            accent="from-amber-500/15 to-amber-500/5"
-            onClick={() => navigate({ name: "flashcards" })}
-          />
+            onClick={() => navigate({ name: "flashcards" })}          />
           <ModeCard
             icon={<TrendingUp className="h-5 w-5" />}
             title="Stats & history"
             subtitle="Mastery by block"
-            accent="from-emerald-500/15 to-emerald-500/5"
-            onClick={() =>
-              document
-                .getElementById("stats-section")
-                ?.scrollIntoView({ behavior: "smooth", block: "start" })
-            }
-          />
+            onClick={() => document
+              .getElementById("stats-section")
+              ?.scrollIntoView({ behavior: "smooth", block: "start" })}          />
         </div>
       </section>
 
@@ -232,7 +216,7 @@ export function Home() {
             value={
               bestScores[0]
                 ? `${pct(bestScores[0].correct, bestScores[0].total)}%`
-                : "—"
+                : "-"
             }
             sub={bestScores[0]?.modeLabel}
           />
@@ -313,7 +297,6 @@ function ModeCard({
   icon,
   title,
   subtitle,
-  accent,
   onClick,
   disabled,
   primary,
@@ -322,7 +305,6 @@ function ModeCard({
   icon: React.ReactNode;
   title: string;
   subtitle: string;
-  accent: string;
   onClick?: () => void;
   disabled?: boolean;
   primary?: boolean;
@@ -334,23 +316,21 @@ function ModeCard({
     <Wrap
       onClick={!children ? onClick : undefined}
       disabled={Wrap === "button" ? disabled : undefined}
-      className={`group relative overflow-hidden rounded-2xl border border-border bg-card p-5 text-left shadow-soft transition-all ${
+      className={`group relative overflow-hidden rounded-2xl border-2 bg-card p-5 text-left shadow-soft transition-all ${
+        primary ? "border-primary/40" : "border-border"
+      } ${
         interactive
-          ? "hover:-translate-y-0.5 hover:shadow-pop focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          ? "hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-pop focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           : "opacity-60"
       }`}
     >
-      <div
-        className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${accent}`}
-        aria-hidden="true"
-      />
       <div className="relative">
         <div className="flex items-center justify-between">
           <div
             className={`grid h-10 w-10 place-items-center rounded-xl ${
               primary
                 ? "bg-primary text-primary-foreground"
-                : "bg-primary/15 text-primary"
+                : "bg-primary/10 text-primary"
             }`}
           >
             {icon}
