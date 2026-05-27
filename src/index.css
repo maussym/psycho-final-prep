@@ -1,0 +1,178 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -------------------------------------------------------------------------- */
+/* Design tokens (light + dark) — these power every color in tailwind.config. */
+/* -------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    --background: 250 50% 99%;
+    --foreground: 240 16% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 16% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 16% 12%;
+
+    --primary: 258 88% 64%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 258 100% 96%;
+    --primary-shadow: 258 70% 48%;
+
+    --secondary: 240 20% 96%;
+    --secondary-foreground: 240 12% 20%;
+
+    --muted: 240 18% 95%;
+    --muted-foreground: 240 8% 45%;
+
+    --accent: 258 100% 96%;
+    --accent-foreground: 258 80% 32%;
+
+    --success: 152 70% 42%;
+    --success-foreground: 0 0% 100%;
+    --success-soft: 152 80% 94%;
+    --success-shadow: 152 70% 30%;
+
+    --danger: 0 78% 58%;
+    --danger-foreground: 0 0% 100%;
+    --danger-soft: 0 100% 96%;
+    --danger-shadow: 0 70% 44%;
+
+    --warning: 35 95% 55%;
+    --warning-foreground: 30 30% 12%;
+
+    --border: 240 14% 90%;
+    --input: 240 14% 90%;
+    --ring: 258 88% 64%;
+
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 240 14% 7%;
+    --foreground: 240 10% 96%;
+
+    --card: 240 14% 10%;
+    --card-foreground: 240 10% 96%;
+
+    --popover: 240 14% 10%;
+    --popover-foreground: 240 10% 96%;
+
+    --primary: 258 90% 70%;
+    --primary-foreground: 240 14% 8%;
+    --primary-soft: 258 40% 18%;
+    --primary-shadow: 258 70% 40%;
+
+    --secondary: 240 10% 16%;
+    --secondary-foreground: 240 10% 92%;
+
+    --muted: 240 10% 14%;
+    --muted-foreground: 240 8% 65%;
+
+    --accent: 258 40% 22%;
+    --accent-foreground: 258 90% 88%;
+
+    --success: 152 65% 48%;
+    --success-foreground: 240 14% 8%;
+    --success-soft: 152 40% 18%;
+    --success-shadow: 152 60% 28%;
+
+    --danger: 0 75% 60%;
+    --danger-foreground: 0 0% 100%;
+    --danger-soft: 0 50% 20%;
+    --danger-shadow: 0 70% 36%;
+
+    --warning: 35 95% 60%;
+    --warning-foreground: 30 30% 8%;
+
+    --border: 240 10% 18%;
+    --input: 240 10% 18%;
+    --ring: 258 90% 70%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Smooth theme transitions */
+  body,
+  body * {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-timing-function: ease;
+    transition-duration: 220ms;
+  }
+
+  /* Disable per-property transition on things that animate via framer/keyframes */
+  [data-no-color-transition],
+  [data-no-color-transition] * {
+    transition: none !important;
+  }
+
+  /* Pressable, slightly-3D button feel à la Duolingo */
+  .pressable {
+    position: relative;
+    transform: translateY(0);
+    box-shadow: 0 4px 0 0 hsl(var(--primary-shadow));
+    transition: transform 90ms ease, box-shadow 90ms ease, background-color 180ms ease;
+  }
+  .pressable:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 0 hsl(var(--primary-shadow));
+  }
+  .pressable-success {
+    box-shadow: 0 4px 0 0 hsl(var(--success-shadow));
+  }
+  .pressable-danger {
+    box-shadow: 0 4px 0 0 hsl(var(--danger-shadow));
+  }
+  .pressable-muted {
+    box-shadow: 0 4px 0 0 hsl(var(--border));
+  }
+}
+
+/* Custom thin scrollbar */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 999px;
+  }
+  .perspective {
+    perspective: 1400px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+}
